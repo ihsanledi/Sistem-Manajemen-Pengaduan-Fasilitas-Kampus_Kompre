@@ -1,0 +1,26 @@
+body {
+    background-color: #f5f7fb;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: white;
+    padding: 15px;
+}
+
+.navbar {
+    padding: 15px 0;
+}
+
+.table th {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 14px;
+}
