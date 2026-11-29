@@ -1,8 +1,9 @@
 import sqlite3
 from pathlib import Path
 
-DATABASE_PATH = Path(__file__).resolve().parent / "pengaduan.db"
+DATABASE_PATH = Path("/app/data") / "pengaduan.db"
 
+DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 def get_db_connection():
     connection = sqlite3.connect(DATABASE_PATH)

@@ -1,0 +1,11 @@
+services:
+  pengaduan:
+    build: .
+    container_name: sistem-pengaduan-kampus
+    ports:
+      - "5000:5000"
+    volumes:
+      - pengaduan_data:/app/data
+
+volumes:
+  pengaduan_data:
