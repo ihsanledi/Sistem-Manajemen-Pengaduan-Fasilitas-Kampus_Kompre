@@ -6,6 +6,8 @@ services:
       - "5000:5000"
     volumes:
       - pengaduan_data:/app/data
+    environment:
+      DATABASE_PATH: /app/data/pengaduan.db
 
 volumes:
   pengaduan_data:
