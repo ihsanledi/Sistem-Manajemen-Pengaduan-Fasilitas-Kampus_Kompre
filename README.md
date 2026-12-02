@@ -21,6 +21,12 @@ yang Memiliki Fitur-fitur Meliputi:
 5. Memperbarui status pengaduan.
 6. Menghapus laporan pengaduan.
 
+Link Github:
+https://github.com/ihsanledi/Sistem-Manajemen-Pengaduan-Fasilitas-Kampus_Kompre
+
+Link Video Penjelasan Aplikasi:
+https://drive.google.com/drive/folders/1eLilyfkp6RFeVHitDFnkW3pguEz7nAdO?usp=sharing
+
 Status Pengembangan
 
 Telah Selesai Dikembangkan yang Mencakup Fitur-fitur Diatas
