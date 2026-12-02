@@ -1,10 +1,10 @@
 # Sistem Manajemen Pengaduan Fasilitas Kampus
 
-Aplikasi berbasis web untuk mengelola pengaduan kerusakan
+Halo Perkenalkan Saya M Ihsan Ledi Pratama, Npm 2371020087.
+Pada repositori ini saya akan membuat sebuah Aplikasi berbasis web untuk mengelola pengaduan kerusakan
 dan permasalahan fasilitas di lingkungan kampus.
 
-Teknologi
-
+Dengan Teknologi yang Akan Digunakan Pada Projek Ini, yaitu:
 - Python
 - Flask
 - HTML, CSS, JavaScript
@@ -13,8 +13,7 @@ Teknologi
 - RESTful API
 - Docker
 
-Fitur Utama
-
+yang Memiliki Fitur-fitur Meliputi:
 1. Dashboard pengaduan.
 2. Menambahkan laporan pengaduan.
 3. Melihat daftar pengaduan.
@@ -24,4 +23,4 @@ Fitur Utama
 
 Status Pengembangan
 
-Dalam tahap pengembangan.
+Telah Selesai Dikembangkan yang Mencakup Fitur-fitur Diatas
