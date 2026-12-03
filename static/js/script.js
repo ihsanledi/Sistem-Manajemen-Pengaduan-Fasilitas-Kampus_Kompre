@@ -43,7 +43,14 @@ function showDashboard(user) {
         `${user.name} (${user.role})`;
 
     const isAdmin = user.role === "admin";
+    const complaintForm = document.getElementById("complaintForm");
 
+    const complaintFormContainer =
+    complaintForm.closest(".content-card") ||
+    complaintForm.closest(".card") ||
+    complaintForm;
+
+    complaintFormContainer.classList.toggle("d-none", isAdmin);
     document.getElementById("dashboardTitle").textContent =
         isAdmin ? "Dashboard Admin" : "Dashboard Mahasiswa";
 
@@ -193,38 +200,48 @@ async function loadComplaints() {
 
         table.innerHTML = complaints.map(item => {
 
-            const statusDisplay = isAdmin
-                ? `
-                    <select class="form-select form-select-sm"
-                        onchange="updateStatus(${item.id}, this.value)">
+        const statusDisplay = isAdmin
+        ? `
+        <select class="form-select form-select-sm"
+            onchange="updateStatus(${item.id}, this.value)">
 
-                        <option value="Menunggu"
-                            ${item.status === "Menunggu" ? "selected" : ""}>
-                            Menunggu
-                        </option>
+            <option value="Menunggu"
+                ${item.status === "Menunggu" ? "selected" : ""}>
+                Menunggu
+            </option>
 
-                        <option value="Diproses"
-                            ${item.status === "Diproses" ? "selected" : ""}>
-                            Diproses
-                        </option>
+            <option value="Diverifikasi"
+                ${item.status === "Diverifikasi" ? "selected" : ""}>
+                Diverifikasi
+            </option>
 
-                        <option value="Selesai"
-                            ${item.status === "Selesai" ? "selected" : ""}>
-                            Selesai
-                        </option>
+            <option value="Ditolak"
+                ${item.status === "Ditolak" ? "selected" : ""}>
+                Ditolak
+            </option>
 
-                    </select>`
-                : `<span class="badge bg-secondary">
-                    ${escapeHTML(item.status)}
-                   </span>`;
+            <option value="Diproses"
+                ${item.status === "Diproses" ? "selected" : ""}>
+                Diproses
+            </option>
 
-            const deleteButton = isAdmin
-                ? `
-                    <button class="btn btn-sm btn-danger"
-                        onclick="deleteComplaint(${item.id})">
-                        Hapus
-                    </button>`
-                : "";
+            <option value="Selesai"
+                ${item.status === "Selesai" ? "selected" : ""}>
+                Selesai
+            </option>
+
+        </select>`
+        : `<span class="badge bg-secondary">
+        ${escapeHTML(item.status)}
+       </span>`;
+
+            const deleteButton = !isAdmin
+            ? `
+                <button class="btn btn-sm btn-danger"
+                    onclick="deleteComplaint(${item.id})">
+                    Hapus
+                </button>`
+            : "";
 
             return `
                 <tr>
@@ -259,9 +276,13 @@ async function loadComplaints() {
     }
 }
 
-// Menambahkan pengaduan baru
-document.getElementById("complaintForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+    // Menambahkan pengaduan baru
+    document.getElementById("complaintForm").addEventListener("submit", async function(event) {
+        event.preventDefault()
+            if (!currentUser || currentUser.role !== "mahasiswa") {
+            alert("Hanya mahasiswa yang dapat membuat pengaduan.");
+            return;
+        };
 
     const data = {
         title: document.getElementById("title").value.trim(),
@@ -315,9 +336,9 @@ async function updateStatus(id, status) {
     }
 }
 
-// Menghapus pengaduan khusus admin
+// Menghapus pengaduan khusus mahasiswa
 async function deleteComplaint(id) {
-    if (currentUser.role !== "admin") {
+    if (currentUser.role !== "mahasiswa") {
         alert("Anda tidak memiliki hak akses.");
         return;
     }

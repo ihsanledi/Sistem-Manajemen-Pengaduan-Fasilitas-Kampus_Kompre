@@ -312,7 +312,11 @@ def get_complaints():
 @app.route("/api/complaints", methods=["POST"])
 @login_required
 def create_complaint():
-
+    if session.get("role") != "mahasiswa":
+            return error_response(
+            "Hanya mahasiswa yang dapat membuat pengaduan.",
+                403
+            )
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -462,7 +466,8 @@ def update_complaint(complaint_id):
     status = str(data.get("status") or "").strip()
 
     allowed_statuses = [
-        "Menunggu",
+        "Diverifikasi",
+        "Ditolak",
         "Diproses",
         "Selesai"
     ]
@@ -512,21 +517,29 @@ def update_complaint(complaint_id):
     "/api/complaints/<int:complaint_id>",
     methods=["DELETE"]
 )
-@role_required("admin")
+@login_required
 def delete_complaint(complaint_id):
+
+    if session.get("role") != "mahasiswa":
+        return error_response(
+            "Hanya mahasiswa yang dapat menghapus pengaduan.",
+            403
+        )
 
     connection = get_db_connection()
 
     try:
-
         cursor = connection.execute("""
             DELETE FROM complaints
-            WHERE id = ?
-        """, (complaint_id,))
+            WHERE id = ? AND user_id = ?
+        """, (
+            complaint_id,
+            session["user_id"]
+        ))
 
         if cursor.rowcount == 0:
             return error_response(
-                "Pengaduan tidak ditemukan.",
+                "Pengaduan tidak ditemukan atau bukan milik Anda.",
                 404
             )
 
@@ -539,8 +552,6 @@ def delete_complaint(complaint_id):
 
     finally:
         connection.close()
-
-
 # ERROR HANDLING
 
 @app.errorhandler(404)
